@@ -4,81 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GameClick</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c4170c'/><text y='.9em' font-size='70' x='12'>🎮</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text y='.9em' font-size='70' x='12'>🎮</text></svg>">
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{background:#f3f4f6;color:#1f2937;margin:0;display:flex;flex-direction:column;align-items:center}
-header{width:100%;background:#c4170c;color:#fff;padding:14px;text-align:center;font-size:24px;font-weight:900}
-.bar{background:#a61209;color:#ffe4e1;font-size:12px;padding:6px;width:100%;text-align:center}
-.app{max-width:420px;width:100%;padding:14px}
-.tabs,.sub{display:flex;gap:8px;margin-bottom:14px}
-.tab,.sbtn{flex:1;padding:10px;border-radius:10px;font-weight:700;cursor:pointer;text-align:center;background:#e5e7eb;color:#4b5563;border:none}
-.tab.on{background:#fff;color:#c4170c;box-shadow:0 1px 3px rgba(0,0,0,.1)}
-.sbtn.on{background:#fff;border:2px solid #c4170c;color:#c4170c}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);text-align:center}
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0d1117;color:#e6edf3;margin:0;padding:16px;display:flex;justify-content:center}
+.app{max-width:420px;width:100%}
+header{text-align:center;margin-bottom:14px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:#fff}
+.logo svg{width:32px;height:32px;fill:#58a6ff}
+.logo span{color:#58a6ff}
+.timer{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:6px 14px;margin-top:8px;font-size:13px;color:#8b949e;display:inline-block}
+.timer b{color:#7ee787;font-family:monospace;font-size:15px}
+.tabs,.sub{display:flex;gap:8px;margin-bottom:12px}
+.tab,.sbtn{flex:1;padding:10px;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:10px;font-weight:700;cursor:pointer;text-align:center;font-size:13px}
+.tab.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
+.sbtn.on{border-color:#7ee787;color:#7ee787}
+.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;text-align:center}
 .hide{display:none!important}
 .row,.krow{display:flex;justify-content:center;gap:4px;margin-bottom:5px}
-.cell{width:42px;height:42px;border:2px solid #d1d5db;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
-.ok{background:#16a34a;border-color:#16a34a;color:#fff}
-.near{background:#eab308;border-color:#eab308;color:#fff}
-.no{background:#6b7280;border-color:#6b7280;color:#fff}
-.k{background:#e5e7eb;border:none;border-radius:6px;padding:11px 7px;min-width:27px;font-weight:700;cursor:pointer}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:290px;margin:12px auto}
-.mc{height:62px;background:#1d4ed8;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;color:transparent}
-.mc.op,.mc.dn{background:#eff6ff;border:2px solid #3b82f6;color:#111}
-.mc.dn{background:#dcfce7;border-color:#16a34a}
-.pad{height:140px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;cursor:pointer;margin:12px 0;color:#fff;background:#374151}
-.btn{background:#c4170c;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px}
+.cell{width:42px;height:42px;border:2px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.ok{background:#238636;border-color:#238636;color:#fff}
+.near{background:#d29922;border-color:#d29922;color:#fff}
+.no{background:#21262d;border-color:#21262d;color:#8b949e}
+.k{background:#21262d;color:#fff;border:none;border-radius:6px;padding:11px 7px;min-width:27px;font-weight:700;cursor:pointer;font-size:12px}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
+.cw{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:12px 4px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+.cw.sel{background:#1f6feb;border-color:#58a6ff;color:#fff}
+.cs{background:#238636;color:#fff;padding:10px;border-radius:8px;margin-bottom:6px;font-size:12px;font-weight:700}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:280px;margin:14px auto}
+.mc{height:60px;background:#1f6feb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;color:transparent}
+.mc.op,.mc.dn{background:#21262d;border:2px solid #58a6ff;color:#fff}
+.mc.dn{border-color:#7ee787}
+.sgrid{display:grid;grid-template-columns:repeat(4,48px);gap:4px;justify-content:center;margin:14px auto}
+.sc{width:48px;height:48px;background:#21262d;border:1px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;cursor:pointer}
+.sc.fix{color:#8b949e;background:#0d1117;cursor:default}
+.sc.sel{border-color:#58a6ff;box-shadow:0 0 6px #58a6ff}
+.btn{background:#238636;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
-<header>🎮 GameClick</header>
-<div class="bar">Próximo desafio em: <b id="cd">00:00:00</b></div>
 <div class="app">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M17.5 6H6.5C3.46 6 1 8.46 1 11.5v3C1 17.54 3.46 20 6.5 20c1.9 0 3.58-.96 4.57-2.42h1.86C13.92 19.04 15.6 20 17.5 20c3.04 0 5.5-2.46 5.5-5.5v-3C23 8.46 20.54 6 17.5 6zM9 13H7v2H5v-2H3v-2h2V9h2v2h2v2zm6.5 1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 8.5 18.5 8.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      Game<span>Click</span>
+    </div><br>
+    <div class="timer">Próximo desafio em: <b id="cd">00:00:00</b></div>
+  </header>
   <div class="tabs">
-    <button class="tab on" onclick="go('d',this)">📅 Desafio do Dia</button>
+    <button class="tab on" onclick="go('d',this)">📅 Desafio Diário</button>
     <button class="tab" onclick="go('l',this)">🕹️ Jogos Livres</button>
   </div>
-  <div id="sd" class="card">
-    <div style="font-weight:800;margin-bottom:10px">🔤 Palavra Secreta</div>
-    <div id="wg"></div>
-    <div id="wm" style="font-weight:700;color:#16a34a;margin:6px"></div>
-    <button id="ws" class="btn hide" onclick="sh()">📋 Compartilhar</button>
-    <div id="wk" style="margin-top:10px"></div>
+  <div id="sd">
+    <div class="sub">
+      <button class="sbtn on" onclick="sd('w',this)">🔤 Dito (Palavra)</button>
+      <button class="sbtn" onclick="sd('c',this)">🧩 Combinado</button>
+    </div>
+    <div id="gw" class="card">
+      <div style="font-size:12px;color:#8b949e;margin-bottom:8px">Adivinhe a palavra de 5 letras</div>
+      <div id="wg"></div>
+      <div id="wm" style="font-weight:700;color:#7ee787;margin:6px"></div>
+      <button id="ws" class="btn hide" onclick="sh()">📋 Compartilhar</button>
+      <div id="wk" style="margin-top:8px"></div>
+    </div>
+    <div id="gc" class="card hide">
+      <div style="font-size:12px;color:#8b949e">Agrupe as 16 palavras em 4 temas</div>
+      <div id="csol" style="margin-top:8px"></div>
+      <div id="cg" class="cgrid"></div>
+      <div id="cm" style="font-size:13px;color:#7ee787;font-weight:700"></div>
+      <button class="btn" onclick="chkC()">Verificar Grupo (4)</button>
+    </div>
   </div>
   <div id="sl" class="hide">
     <div class="sub">
-      <button class="sbtn on" onclick="sb('m',this)">🃏 Memória</button>
-      <button class="sbtn" onclick="sb('r',this)">⚡ Reflexo</button>
+      <button class="sbtn on" onclick="sl('m',this)">🃏 Memória</button>
+      <button class="sbtn" onclick="sl('s',this)">🔢 Mini Sudoku</button>
     </div>
     <div id="gm" class="card">
-      <div>Tentativas: <b id="mt">0</b></div>
+      <div style="font-size:13px">Tentativas: <b id="mt" style="color:#58a6ff">0</b></div>
       <div class="mgrid" id="mg"></div>
       <button class="btn" onclick="im()">🔄 Novo Jogo</button>
     </div>
-    <div id="gr" class="card hide">
-      <div id="rb" style="font-weight:700;color:#15803d">Recorde: --</div>
-      <div id="rp" class="pad" onclick="hr()">Toque para começar</div>
+    <div id="gs" class="card hide">
+      <div style="font-size:12px;color:#8b949e">Complete de 1 a 4 sem repetir na linha/coluna</div>
+      <div class="sgrid" id="sg"></div>
+      <div class="krow">
+        <button class="k" onclick="putS(1)">1</button>
+        <button class="k" onclick="putS(2)">2</button>
+        <button class="k" onclick="putS(3)">3</button>
+        <button class="k" onclick="putS(4)">4</button>
+      </div>
+      <button class="btn" onclick="chkS()">Verificar Sudoku</button>
     </div>
   </div>
 </div>
 <script>
-setInterval(()=>{let n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=t-n;cd.innerText=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(v=>String(v).padStart(2,'0')).join(':')},1e3);
-const day=Math.floor(Date.now()/864e5);
+setInterval(() => {
+  let n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), d = t - n;
+  cd.innerText = [Math.floor(d/36e5), Math.floor(d%36e5/6e4), Math.floor(d%6e4/1e3)].map(v => String(v).padStart(2,'0')).join(':');
+}, 1000);
+const day = Math.floor(Date.now() / 86400000);
 function go(t,e){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));e.classList.add('on');sd.classList.toggle('hide',t!=='d');sl.classList.toggle('hide',t!=='l')}
-function sb(s,e){document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');gm.classList.toggle('hide',s!=='m');gr.classList.toggle('hide',s!=='r')}
-const W=["TERMO","MUNDO","PLANO","FESTA","NOITE","CHAVE","PORTA","LIVRO","TEMPO","SONHO","PEDRA","VENTO","TERRA","CAMPO","PONTE","NUVEM","TIGRE","CARRO","NAVIO","PRAIA","VERDE","PRETO","IDEIA","MENTE","PODER","JOGOS","FORCA","LUZES","NIVEL","BOLSA"];
-const S=W[day%W.length];let r=0,c=0,g=Array(6).fill().map(()=>Array(5).fill('')),dn=0,em=[];
+function sd(s,e){e.parentElement.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');gw.classList.toggle('hide',s!=='w');gc.classList.toggle('hide',s!=='c')}
+function sl(s,e){e.parentElement.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');gm.classList.toggle('hide',s!=='m');gs.classList.toggle('hide',s!=='s')}
+
+const W = "TERMO,MUNDO,PLANO,FESTA,NOITE,CHAVE,PORTA,LIVRO,TEMPO,SONHO,PEDRA,VENTO,TERRA,CAMPO,PONTE,NUVEM,TIGRE,CARRO,NAVIO,PRAIA,VERDE,PRETO,IDEIA,MENTE,PODER,JOGOS,FORCA,LUZES,NIVEL,BOLSA".split(",");
+const S = W.at(day % W.length);
+let r = 0, c = 0, dn = 0, em = "";
 for(let i=0;i<6;i++){let rw=document.createElement('div');rw.className='row';for(let j=0;j<5;j++){let cl=document.createElement('div');cl.className='cell';cl.id='c'+i+j;rw.appendChild(cl)}wg.appendChild(rw)}
-["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].forEach((kr,i)=>{let d=document.createElement('div');d.className='krow';if(i===2)d.innerHTML+=`<button class="k" onclick="ki('OK')">OK</button>`;kr.split('').forEach(k=>d.innerHTML+=`<button class="k" onclick="ki('${k}')">${k}</button>`);if(i===2)d.innerHTML+=`<button class="k" onclick="ki('DL')">⌫</button>`;wk.appendChild(d)});
-function ki(k){if(dn)return;if(k==='DL'&&c>0){c--;g[r][c]='';document.getElementById('c'+r+c).innerText=''}else if(k==='OK'&&c===5){let w=g[r].join(''),l='';for(let i=0;i<5;i++){let e=document.getElementById('c'+r+i);if(w[i]===S[i]){e.classList.add('ok');l+='🟩'}else if(S.includes(w[i])){e.classList.add('near');l+='🟨'}else{e.classList.add('no');l+='⬛'}}em.push(l);if(w===S){wm.innerText='🎉 Acertou!';ws.classList.remove('hide');dn=1}else if(r===5){wm.innerText='Era: '+S;ws.classList.remove('hide');dn=1}r++;c=0}else if(k.length===1&&c<5){g[r][c]=k;document.getElementById('c'+r+c).innerText=k;c++}}
-function sh(){navigator.clipboard.writeText(`🎮 GameClick #${day%1000}\n\n${em.join('\n')}\n\n${location.href}`);alert('Copiado!')}
-const IC=['🚀','🔥','💎','🍀','⚡','🎯'];let op=[],lk=0,tr=0,mtc=0;
-function im(){mg.innerHTML='';op=[];lk=0;tr=0;mtc=0;mt.innerText=0;[...IC,...IC].sort(()=>Math.random()-.5).forEach(ic=>{let d=document.createElement('div');d.className='mc';d.innerText=ic;d.onclick=()=>fl(d);mg.appendChild(d)})}
-function fl(e){if(lk||e.classList.contains('op')||e.classList.contains('dn'))return;e.classList.add('op');op.push(e);if(op.length===2){lk=1;mt.innerText=++tr;if(op[0].innerText===op[1].innerText){op.forEach(x=>{x.classList.remove('op');x.classList.add('dn')});op=[];lk=0;if(++mtc===6)setTimeout(()=>alert('Parabéns! '+tr+' tentativas'),200)}else setTimeout(()=>{op.forEach(x=>x.classList.remove('op'));op=[];lk=0},700)}}
+"QWERTYUIOP,ASDFGHJKL,ZXCVBNM".split(",").forEach((kr,i)=>{let d=document.createElement('div');d.className='krow';if(i===2)d.innerHTML+='<button class="k" onclick="ki(\'OK\')">OK</button>';kr.split('').forEach(k=>d.innerHTML+='<button class="k" onclick="ki(\''+k+'\')">'+k+'</button>');if(i===2)d.innerHTML+='<button class="k" onclick="ki(\'DL\')">⌫</button>';wk.appendChild(d)});
+function ki(k){if(dn)return;if(k==='DL'&&c>0){c--;document.getElementById('c'+r+c).innerText=''}else if(k==='OK'&&c===5){let w='',l='';for(let i=0;i<5;i++)w+=document.getElementById('c'+r+i).innerText;for(let i=0;i<5;i++){let e=document.getElementById('c'+r+i);if(w.charAt(i)===S.charAt(i)){e.classList.add('ok');l+='🟩'}else if(S.includes(w.charAt(i))){e.classList.add('near');l+='🟨'}else{e.classList.add('no');l+='⬛'}}em+=l+'\n';if(w===S){wm.innerText='🎉 Acertou!';ws.classList.remove('hide');dn=1}else if(r===5){wm.innerText='Era: '+S;ws.classList.remove('hide');dn=1}r++;c=0}else if(k.length===1&&c<5){document.getElementById('c'+r+c).innerText=k;c++}}
+function sh(){navigator.clipboard.writeText('🎮 GameClick #'+(day%1000)+'\n\n'+em+'\n'+location.href);alert('Copiado!')}
+
+const grp=(t,s)=>s.split(',').map(w=>({w,t}));
+const d1=Array.of(...grp("FRUTAS","MAÇÃ,UVA,PERA,KIWI"),...grp("CORES","AZUL,ROXO,ROSA,CINZA"),...grp("PLANETAS","MARTE,TERRA,VÊNUS,SATURNO"),...grp("ANIMAIS","GATO,LOBO,URSO,TIGRE"));
+const d2=Array.of(...grp("ESPORTES","TÊNIS,GOLFE,SURFE,JUDÔ"),...grp("MOEDAS","REAL,DÓLAR,EURO,IENE"),...grp("ESTAÇÕES","VERÃO,INVERNO,OUTONO,PRIMAVERA"),...grp("METAIS","OURO,PRATA,FERRO,COBRE"));
+let cPool=(day%2===0?d1:d2).sort(()=>Math.random()-.5),cSel=Array.of();
+function drawC(){cg.innerHTML='';cPool.forEach((it,i)=>{let b=document.createElement('button');b.className='cw'+(cSel.includes(i)?' sel':'');b.innerText=it.w;b.onclick=()=>{cSel=cSel.includes(i)?cSel.filter(x=>x!==i):(cSel.length<4?cSel.concat(i):cSel);drawC()};cg.appendChild(b)})}
+function chkC(){if(cSel.length!==4)return;let t0=cPool.at(cSel.at(0)).t;if(cSel.every(i=>cPool.at(i).t===t0)){let box=document.createElement('div');box.className='cs';box.innerText=t0+': '+cSel.map(i=>cPool.at(i).w).join(', ');csol.appendChild(box);cPool=cPool.filter((_,i)=>!cSel.includes(i));cSel=Array.of();cm.innerText=cPool.length?'Grupo certo!':'🎉 Completou!';drawC()}else{cm.innerText='Não formam um grupo!';cSel=Array.of();drawC()}}
+drawC();
+
+const IC="🚀,🔥,💎,🍀,⚡,🎯".split(",");let op=Array.of(),lk=0,tr=0,mtc=0;
+function im(){mg.innerHTML='';op=Array.of();lk=0;tr=0;mtc=0;mt.innerText=0;IC.concat(IC).sort(()=>Math.random()-.5).forEach(ic=>{let d=document.createElement('div');d.className='mc';d.innerText=ic;d.onclick=()=>fl(d);mg.appendChild(d)})}
+function fl(e){if(lk||e.classList.contains('op')||e.classList.contains('dn'))return;e.classList.add('op');op.push(e);if(op.length===2){lk=1;mt.innerText=++tr;let a=op.at(0),b=op.at(1);if(a.innerText===b.innerText){a.classList.remove('op');a.classList.add('dn');b.classList.remove('op');b.classList.add('dn');op=Array.of();lk=0;if(++mtc===6)setTimeout(()=>alert('Parabéns! '+tr+' tentativas'),200)}else setTimeout(()=>{a.classList.remove('op');b.classList.remove('op');op=Array.of();lk=0},700)}}
 im();
-let rs='i',st=0,tm,bs=9999;
-function hr(){if(rs==='i'||rs==='d'){rs='w';rp.style.background='#dc2626';rp.innerText='Espere ficar verde...';tm=setTimeout(()=>{rs='g';rp.style.background='#16a34a';rp.innerText='TOQUE AGORA!';st=Date.now()},1500+Math.random()*2500)}else if(rs==='w'){clearTimeout(tm);rs='d';rp.style.background='#374151';rp.innerText='Muito cedo! Toque de novo'}else if(rs==='g'){let v=Date.now()-st;rs='d';if(v<bs)bs=v;rp.style.background='#2563eb';rp.innerText=v+' ms! Toque para repetir';rb.innerText='Recorde: '+bs+' ms'}}
+
+const SB="1004041001404001".split(""),SA="1234341221434321".split("");let sSel=-1;
+SB.forEach((v,i)=>{let d=document.createElement('div'),fix=Number(v)>0;d.className='sc'+(fix?' fix':'');d.innerText=fix?v:'';d.id='s'+i;if(!fix)d.onclick=()=>{document.querySelectorAll('.sc').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');sSel=i};sg.appendChild(d)});
+function putS(n){if(sSel>=0)document.getElementById('s'+sSel).innerText=n}
+function chkS(){alert(SA.every((v,i)=>document.getElementById('s'+i).innerText===v)?'🎉 Sudoku perfeito!':'Ainda tem número errado ou vazio!')}
 </script>
 </body>
 </html>
