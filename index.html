@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cantinho Secreto</title>
+  <title>Gerador de Senhas</title>
   <style>
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -11,51 +11,132 @@
       color: #c9d1d9;
       display: flex;
       justify-content: center;
-      padding: 40px 20px;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
       margin: 0;
+      box-sizing: border-box;
     }
     .caixa {
-      max-width: 420px;
-      width: 100%;
-    }
-    h1 { color: #58a6ff; font-size: 26px; margin-bottom: 5px; }
-    .subtitulo { color: #8b949e; font-size: 14px; margin-bottom: 30px; }
-    .cartao {
       background-color: #161b22;
       border: 1px solid #30363d;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
     }
-    .tag {
-      font-size: 12px;
+    h1 { color: #58a6ff; font-size: 22px; margin-top: 0; text-align: center; }
+    .resultado-box {
+      display: flex;
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    #senha {
+      font-family: monospace;
+      font-size: 18px;
       color: #7ee787;
-      text-transform: uppercase;
-      font-weight: bold;
-      letter-spacing: 1px;
+      word-break: break-all;
+      margin-right: 10px;
     }
-    p { line-height: 1.5; margin-top: 8px; margin-bottom: 0; }
+    .btn-copiar {
+      background-color: #21262d;
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .opcao {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    input[type="range"] { width: 140px; }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #58a6ff; }
+    .btn-gerar {
+      width: 100%;
+      background-color: #238636;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
   </style>
 </head>
 <body>
   <div class="caixa">
-    <h1>Arquivo 01 🌙</h1>
-    <div class="subtitulo">Um espaço anônimo para coisas aleatórias.</div>
+    <h1>🔐 Gerador de Senhas</h1>
 
-    <div class="cartao">
-      <div class="tag">💭 Pensamento do dia</div>
-      <p>"Nem tudo precisa de um plano perfeito para começar. Às vezes a gente só testa e vê no que dá."</p>
+    <div class="resultado-box">
+      <span id="senha">Clique em Gerar</span>
+      <button class="btn-copiar" onclick="copiar()">Copiar</button>
     </div>
 
-    <div class="cartao">
-      <div class="tag">🎧 Vibe do momento</div>
-      <p>Ouvindo músicas aleatórias de madrugada e explorando ideias novas na internet.</p>
+    <div class="opcao">
+      <label>Tamanho: <strong id="valor-tam">12</strong></label>
+      <input type="range" id="tamanho" min="6" max="24" value="12" oninput="document.getElementById('valor-tam').innerText = this.value">
     </div>
 
-    <div class="cartao">
-      <div class="tag">📌 Coisa legal que achei</div>
-      <p>Acabei de criar meu próprio site do zero direto pelo celular!</p>
+    <div class="opcao">
+      <label>Letras Maiúsculas (A-Z)</label>
+      <input type="checkbox" id="maiusculas" checked>
     </div>
+
+    <div class="opcao">
+      <label>Números (0-9)</label>
+      <input type="checkbox" id="numeros" checked>
+    </div>
+
+    <div class="opcao">
+      <label>Símbolos (!@#$%)</label>
+      <input type="checkbox" id="simbolos" checked>
+    </div>
+
+    <button class="btn-gerar" onclick="gerarSenha()">Gerar Nova Senha</button>
   </div>
+
+  <script>
+    function gerarSenha() {
+      const tam = document.getElementById('tamanho').value;
+      const usarMai = document.getElementById('maiusculas').checked;
+      const usarNum = document.getElementById('numeros').checked;
+      const usarSim = document.getElementById('simbolos').checked;
+
+      let chars = 'abcdefghijklmnopqrstuvwxyz';
+      if (usarMai) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      if (usarNum) chars += '0123456789';
+      if (usarSim) chars += '!@#$%&*+-=?';
+
+      let senha = '';
+      const array = new Uint32Array(tam);
+      window.crypto.getRandomValues(array);
+      for (let i = 0; i < tam; i++) {
+        senha += chars[array[i] % chars.length];
+      }
+      document.getElementById('senha').innerText = senha;
+    }
+
+    function copiar() {
+      const texto = document.getElementById('senha').innerText;
+      if (texto && texto !== 'Clique em Gerar') {
+        navigator.clipboard.writeText(texto);
+        alert('Senha copiada!');
+      }
+    }
+
+    gerarSenha();
+  </script>
 </body>
 </html>
