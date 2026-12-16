@@ -8,131 +8,128 @@
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#0d1117;color:#e6edf3;margin:0;padding:16px;display:flex;justify-content:center}
-.app{max-width:420px;width:100%}
-header{text-align:center;margin-bottom:14px}
+.app{max-width:430px;width:100%}
+header{text-align:center;margin-bottom:16px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:#fff}
 .logo svg{width:32px;height:32px;fill:#58a6ff}
 .logo span{color:#58a6ff}
 .timer{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:6px 14px;margin-top:8px;font-size:13px;color:#8b949e;display:inline-block}
 .timer b{color:#7ee787;font-family:monospace;font-size:15px}
-.tabs,.sub{display:flex;gap:8px;margin-bottom:12px}
-.tab,.sbtn{flex:1;padding:10px;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:10px;font-weight:700;cursor:pointer;text-align:center;font-size:13px}
-.tab.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
-.sbtn.on{border-color:#7ee787;color:#7ee787}
-.card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;text-align:center}
+.sec-t{font-size:13px;font-weight:800;color:#8b949e;text-transform:uppercase;letter-spacing:1px;margin:16px 0 8px}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mcard{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:14px;cursor:pointer;text-align:left;transition:.15s}
+.mcard:hover{border-color:#58a6ff}
+.mico{font-size:26px;margin-bottom:6px}
+.mtit{font-weight:800;font-size:15px;color:#fff}
+.msub{font-size:11px;color:#8b949e;margin-top:3px}
+.box{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;text-align:center}
+.back{background:#21262d;color:#c9d1d9;border:none;padding:7px 12px;border-radius:8px;font-weight:700;cursor:pointer;font-size:12px;margin-bottom:12px}
 .hide{display:none!important}
+.hive{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:230px;margin:14px auto}
+.hex{width:54px;height:54px;border-radius:50%;background:#21262d;border:2px solid #30363d;color:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.hex.mid{background:#d29922;border-color:#e3b341;color:#0d1117}
+.dica{background:#1f6feb22;border:1px solid #1f6feb;color:#79c0ff;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:10px}
 .row,.krow{display:flex;justify-content:center;gap:4px;margin-bottom:5px}
-.cell{width:42px;height:42px;border:2px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.cell{width:40px;height:40px;border:2px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px}
 .ok{background:#238636;border-color:#238636;color:#fff}
 .near{background:#d29922;border-color:#d29922;color:#fff}
 .no{background:#21262d;border-color:#21262d;color:#8b949e}
-.k{background:#21262d;color:#fff;border:none;border-radius:6px;padding:11px 7px;min-width:27px;font-weight:700;cursor:pointer;font-size:12px}
-.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}
-.cw{background:#21262d;border:1px solid #30363d;color:#e6edf3;padding:12px 4px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.cw.sel{background:#1f6feb;border-color:#58a6ff;color:#fff}
-.cs{background:#238636;color:#fff;padding:10px;border-radius:8px;margin-bottom:6px;font-size:12px;font-weight:700}
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:280px;margin:14px auto}
-.mc{height:60px;background:#1f6feb;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;color:transparent}
-.mc.op,.mc.dn{background:#21262d;border:2px solid #58a6ff;color:#fff}
-.mc.dn{border-color:#7ee787}
-.sgrid{display:grid;grid-template-columns:repeat(4,48px);gap:4px;justify-content:center;margin:14px auto}
-.sc{width:48px;height:48px;background:#21262d;border:1px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;cursor:pointer}
-.sc.fix{color:#8b949e;background:#0d1117;cursor:default}
-.sc.sel{border-color:#58a6ff;box-shadow:0 0 6px #58a6ff}
+.k{background:#21262d;color:#fff;border:none;border-radius:6px;padding:10px 6px;min-width:26px;font-weight:700;cursor:pointer;font-size:12px}
+.cgrid{display:grid;grid-template-columns:repeat(6,38px);gap:4px;justify-content:center;margin:12px auto}
+.cc{width:38px;height:38px;background:#21262d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:800;cursor:pointer;font-size:15px}
+.cc.sel{background:#1f6feb;color:#fff}
+.cc.fnd{background:#238636;color:#fff}
+.vgrid{display:grid;grid-template-columns:repeat(3,82px);gap:8px;justify-content:center;margin:16px auto}
+.vc{width:82px;height:82px;background:#21262d;border:2px solid #30363d;border-radius:12px;font-size:36px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .btn{background:#238636;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div class="logo">
-      <svg viewBox="0 0 24 24"><path d="M17.5 6H6.5C3.46 6 1 8.46 1 11.5v3C1 17.54 3.46 20 6.5 20c1.9 0 3.58-.96 4.57-2.42h1.86C13.92 19.04 15.6 20 17.5 20c3.04 0 5.5-2.46 5.5-5.5v-3C23 8.46 20.54 6 17.5 6zM9 13H7v2H5v-2H3v-2h2V9h2v2h2v2zm6.5 1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 8.5 18.5 8.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
-      Game<span>Click</span>
-    </div><br>
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M17.5 6H6.5C3.46 6 1 8.46 1 11.5v3C1 17.54 3.46 20 6.5 20c1.9 0 3.58-.96 4.57-2.42h1.86C13.92 19.04 15.6 20 17.5 20c3.04 0 5.5-2.46 5.5-5.5v-3C23 8.46 20.54 6 17.5 6zM9 13H7v2H5v-2H3v-2h2V9h2v2h2v2zm6.5 1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 8.5 18.5 8.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>Game<span>Click</span></div><br>
     <div class="timer">Próximo desafio em: <b id="cd">00:00:00</b></div>
   </header>
-  <div class="tabs">
-    <button class="tab on" onclick="go('d',this)">📅 Desafio Diário</button>
-    <button class="tab" onclick="go('l',this)">🕹️ Jogos Livres</button>
-  </div>
-  <div id="sd">
-    <div class="sub">
-      <button class="sbtn on" onclick="sd('w',this)">🔤 Dito (Palavra)</button>
-      <button class="sbtn" onclick="sd('c',this)">🧩 Combinado</button>
+
+  <div id="home">
+    <div class="sec-t">📅 Desafios Diários</div>
+    <div class="menu">
+      <div class="mcard" onclick="openG('sol')"><div class="mico">🐝</div><div class="mtit">Soletra</div><div class="msub">Forme palavras com as 7 letras</div></div>
+      <div class="mcard" onclick="openG('dit')"><div class="mico">🔤</div><div class="mtit">Dito com Dica</div><div class="msub">Palavra de 5 letras + tema</div></div>
     </div>
-    <div id="gw" class="card">
-      <div style="font-size:12px;color:#8b949e;margin-bottom:8px">Adivinhe a palavra de 5 letras</div>
-      <div id="wg"></div>
-      <div id="wm" style="font-weight:700;color:#7ee787;margin:6px"></div>
-      <button id="ws" class="btn hide" onclick="sh()">📋 Compartilhar</button>
-      <div id="wk" style="margin-top:8px"></div>
-    </div>
-    <div id="gc" class="card hide">
-      <div style="font-size:12px;color:#8b949e">Agrupe as 16 palavras em 4 temas</div>
-      <div id="csol" style="margin-top:8px"></div>
-      <div id="cg" class="cgrid"></div>
-      <div id="cm" style="font-size:13px;color:#7ee787;font-weight:700"></div>
-      <button class="btn" onclick="chkC()">Verificar Grupo (4)</button>
+    <div class="sec-t">🕹️ Jogos Livres</div>
+    <div class="menu">
+      <div class="mcard" onclick="openG('cac')"><div class="mico">🔍</div><div class="mtit">Caça-Palavras</div><div class="msub">Encontre as palavras na grade</div></div>
+      <div class="mcard" onclick="openG('vel')"><div class="mico">❌</div><div class="mtit">Jogo da Velha</div><div class="msub">Desafie o robô do site</div></div>
     </div>
   </div>
-  <div id="sl" class="hide">
-    <div class="sub">
-      <button class="sbtn on" onclick="sl('m',this)">🃏 Memória</button>
-      <button class="sbtn" onclick="sl('s',this)">🔢 Mini Sudoku</button>
-    </div>
-    <div id="gm" class="card">
-      <div style="font-size:13px">Tentativas: <b id="mt" style="color:#58a6ff">0</b></div>
-      <div class="mgrid" id="mg"></div>
-      <button class="btn" onclick="im()">🔄 Novo Jogo</button>
-    </div>
-    <div id="gs" class="card hide">
-      <div style="font-size:12px;color:#8b949e">Complete de 1 a 4 sem repetir na linha/coluna</div>
-      <div class="sgrid" id="sg"></div>
-      <div class="krow">
-        <button class="k" onclick="putS(1)">1</button>
-        <button class="k" onclick="putS(2)">2</button>
-        <button class="k" onclick="putS(3)">3</button>
-        <button class="k" onclick="putS(4)">4</button>
-      </div>
-      <button class="btn" onclick="chkS()">Verificar Sudoku</button>
-    </div>
+
+  <div id="g-sol" class="box hide">
+    <button class="back" onclick="home()">← Voltar aos Jogos</button>
+    <div style="font-size:12px;color:#8b949e">Use a letra amarela obrigatória (mín. 4 letras)</div>
+    <div id="s-word" style="font-size:22px;font-weight:800;min-height:30px;margin-top:8px;color:#58a6ff"></div>
+    <div id="s-hive" class="hive"></div>
+    <div><button class="k" onclick="sWord='';sWordEl()">Limpar</button> <button class="btn" onclick="chkSol()">Enviar Palavra</button></div>
+    <div id="s-msg" style="font-size:13px;color:#7ee787;margin-top:8px;font-weight:700"></div>
+    <div id="s-list" style="font-size:12px;color:#8b949e;margin-top:8px"></div>
+  </div>
+
+  <div id="g-dit" class="box hide">
+    <button class="back" onclick="home()">← Voltar aos Jogos</button>
+    <div id="d-tip" class="dica"></div>
+    <div id="wg"></div>
+    <div id="wm" style="font-weight:700;color:#7ee787;margin:6px"></div>
+    <div id="wk" style="margin-top:8px"></div>
+  </div>
+
+  <div id="g-cac" class="box hide">
+    <button class="back" onclick="home()">← Voltar aos Jogos</button>
+    <div style="font-size:12px;color:#8b949e">Toque nas letras das palavras: <b id="c-words" style="color:#fff"></b></div>
+    <div id="c-grid" class="cgrid"></div>
+    <button class="btn" onclick="initCac()">🔄 Novo Tabuleiro</button>
+  </div>
+
+  <div id="g-vel" class="box hide">
+    <button class="back" onclick="home()">← Voltar aos Jogos</button>
+    <div id="v-msg" style="font-weight:700;color:#58a6ff">Sua vez (X)</div>
+    <div id="v-grid" class="vgrid"></div>
+    <button class="btn" onclick="initVel()">🔄 Reiniciar</button>
   </div>
 </div>
-<script>
-setInterval(() => {
-  let n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1), d = t - n;
-  cd.innerText = [Math.floor(d/36e5), Math.floor(d%36e5/6e4), Math.floor(d%6e4/1e3)].map(v => String(v).padStart(2,'0')).join(':');
-}, 1000);
-const day = Math.floor(Date.now() / 86400000);
-function go(t,e){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));e.classList.add('on');sd.classList.toggle('hide',t!=='d');sl.classList.toggle('hide',t!=='l')}
-function sd(s,e){e.parentElement.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');gw.classList.toggle('hide',s!=='w');gc.classList.toggle('hide',s!=='c')}
-function sl(s,e){e.parentElement.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');gm.classList.toggle('hide',s!=='m');gs.classList.toggle('hide',s!=='s')}
 
-const W = "TERMO,MUNDO,PLANO,FESTA,NOITE,CHAVE,PORTA,LIVRO,TEMPO,SONHO,PEDRA,VENTO,TERRA,CAMPO,PONTE,NUVEM,TIGRE,CARRO,NAVIO,PRAIA,VERDE,PRETO,IDEIA,MENTE,PODER,JOGOS,FORCA,LUZES,NIVEL,BOLSA".split(",");
-const S = W.at(day % W.length);
-let r = 0, c = 0, dn = 0, em = "";
+<script>
+setInterval(()=>{let n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=t-n;cd.innerText=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(v=>String(v).padStart(2,'0')).join(':')},1e3);
+const day=Math.floor(Date.now()/864e5);
+function openG(id){homeEl.classList.add('hide');document.getElementById('g-'+id).classList.remove('hide')}
+function home(){['sol','dit','cac','vel'].forEach(x=>document.getElementById('g-'+x).classList.add('hide'));homeEl.classList.remove('hide')}
+const homeEl=document.getElementById('home');
+
+const SOLS=[{c:'A',l:'C,M,O,R,T,S',w:'AMOR,CAMA,CARO,CASA,MATA,RAMA,SACO,TACA,TRAMA,CARTA,MARCA,COSTA,ASTRO,MORTA'},{c:'E',l:'L,P,R,T,A,O',w:'ARTE,LEAL,PATO,PELE,PERA,POLE,RETA,TELA,ALTO,PARTE,PERLA,PORTA,POETA,RELATO'}];
+const curS=SOLS.at(day%SOLS.length);let sWord='',sFound=Array.of();
+function sWordEl(){document.getElementById('s-word').innerText=sWord||'Toque nas letras'}
+sWordEl();
+curS.l.split(',').concat(curS.c).sort(()=>Math.random()-.5).forEach(ch=>{let b=document.createElement('button');b.className='hex'+(ch===curS.c?' mid':'');b.innerText=ch;b.onclick=()=>{sWord+=ch;sWordEl()};document.getElementById('s-hive').appendChild(b)});
+function chkSol(){let msg=document.getElementById('s-msg');if(sWord.length<4)msg.innerText='Mínimo 4 letras!';else if(!sWord.includes(curS.c))msg.innerText='Faltou a letra amarela ('+curS.c+')!';else if(sFound.includes(sWord))msg.innerText='Já encontrou essa!';else if(curS.w.split(',').includes(sWord)){sFound.push(sWord);msg.innerText='🎉 Boa! ('+sFound.length+' encontradas)';document.getElementById('s-list').innerText='Encontradas: '+sFound.join(', ')}else msg.innerText='Não está na lista de hoje';sWord='';sWordEl()}
+
+const DITS=["MUNDO:Planeta onde vivemos","CHAVE:Abre fechaduras","NUVEM:Fica no céu","TIGRE:Felino listrado","LIVRO:Tem páginas para ler","PRAIA:Areia e mar","PIANO:Instrumento musical","NOITE:Quando a lua aparece"];
+const dItem=DITS.at(day%DITS.length).split(':'),S=dItem.at(0);
+document.getElementById('d-tip').innerText='💡 Dica de hoje: '+dItem.at(1);
+let r=0,c=0,dn=0;
 for(let i=0;i<6;i++){let rw=document.createElement('div');rw.className='row';for(let j=0;j<5;j++){let cl=document.createElement('div');cl.className='cell';cl.id='c'+i+j;rw.appendChild(cl)}wg.appendChild(rw)}
 "QWERTYUIOP,ASDFGHJKL,ZXCVBNM".split(",").forEach((kr,i)=>{let d=document.createElement('div');d.className='krow';if(i===2)d.innerHTML+='<button class="k" onclick="ki(\'OK\')">OK</button>';kr.split('').forEach(k=>d.innerHTML+='<button class="k" onclick="ki(\''+k+'\')">'+k+'</button>');if(i===2)d.innerHTML+='<button class="k" onclick="ki(\'DL\')">⌫</button>';wk.appendChild(d)});
-function ki(k){if(dn)return;if(k==='DL'&&c>0){c--;document.getElementById('c'+r+c).innerText=''}else if(k==='OK'&&c===5){let w='',l='';for(let i=0;i<5;i++)w+=document.getElementById('c'+r+i).innerText;for(let i=0;i<5;i++){let e=document.getElementById('c'+r+i);if(w.charAt(i)===S.charAt(i)){e.classList.add('ok');l+='🟩'}else if(S.includes(w.charAt(i))){e.classList.add('near');l+='🟨'}else{e.classList.add('no');l+='⬛'}}em+=l+'\n';if(w===S){wm.innerText='🎉 Acertou!';ws.classList.remove('hide');dn=1}else if(r===5){wm.innerText='Era: '+S;ws.classList.remove('hide');dn=1}r++;c=0}else if(k.length===1&&c<5){document.getElementById('c'+r+c).innerText=k;c++}}
-function sh(){navigator.clipboard.writeText('🎮 GameClick #'+(day%1000)+'\n\n'+em+'\n'+location.href);alert('Copiado!')}
+function ki(k){if(dn)return;if(k==='DL'&&c>0){c--;document.getElementById('c'+r+c).innerText=''}else if(k==='OK'&&c===5){let w='';for(let i=0;i<5;i++)w+=document.getElementById('c'+r+i).innerText;for(let i=0;i<5;i++){let e=document.getElementById('c'+r+i);if(w.charAt(i)===S.charAt(i))e.classList.add('ok');else if(S.includes(w.charAt(i)))e.classList.add('near');else e.classList.add('no')}if(w===S){wm.innerText='🎉 Acertou!';dn=1}else if(r===5){wm.innerText='Era: '+S;dn=1}r++;c=0}else if(k.length===1&&c<5){document.getElementById('c'+r+c).innerText=k;c++}}
 
-const grp=(t,s)=>s.split(',').map(w=>({w,t}));
-const d1=Array.of(...grp("FRUTAS","MAÇÃ,UVA,PERA,KIWI"),...grp("CORES","AZUL,ROXO,ROSA,CINZA"),...grp("PLANETAS","MARTE,TERRA,VÊNUS,SATURNO"),...grp("ANIMAIS","GATO,LOBO,URSO,TIGRE"));
-const d2=Array.of(...grp("ESPORTES","TÊNIS,GOLFE,SURFE,JUDÔ"),...grp("MOEDAS","REAL,DÓLAR,EURO,IENE"),...grp("ESTAÇÕES","VERÃO,INVERNO,OUTONO,PRIMAVERA"),...grp("METAIS","OURO,PRATA,FERRO,COBRE"));
-let cPool=(day%2===0?d1:d2).sort(()=>Math.random()-.5),cSel=Array.of();
-function drawC(){cg.innerHTML='';cPool.forEach((it,i)=>{let b=document.createElement('button');b.className='cw'+(cSel.includes(i)?' sel':'');b.innerText=it.w;b.onclick=()=>{cSel=cSel.includes(i)?cSel.filter(x=>x!==i):(cSel.length<4?cSel.concat(i):cSel);drawC()};cg.appendChild(b)})}
-function chkC(){if(cSel.length!==4)return;let t0=cPool.at(cSel.at(0)).t;if(cSel.every(i=>cPool.at(i).t===t0)){let box=document.createElement('div');box.className='cs';box.innerText=t0+': '+cSel.map(i=>cPool.at(i).w).join(', ');csol.appendChild(box);cPool=cPool.filter((_,i)=>!cSel.includes(i));cSel=Array.of();cm.innerText=cPool.length?'Grupo certo!':'🎉 Completou!';drawC()}else{cm.innerText='Não formam um grupo!';cSel=Array.of();drawC()}}
-drawC();
+const CWORDS="GATO,SOL,LUA,MAR,FOGO,REDE".split(",");let cPick=Array.of(),cDone=Array.of();
+function initCac(){const cg=document.getElementById('c-grid');cg.innerHTML='';cPick=Array.of();cDone=Array.of();document.getElementById('c-words').innerText=CWORDS.join(', ');const rows=["GATOPQ","SOLXYZ","LUAMNO","MARWQR","FOGOKL","REDEAB"];rows.forEach((rw,ri)=>rw.split('').forEach((ch,ci)=>{let d=document.createElement('div');d.className='cc';d.innerText=ch;d.dataset.w=CWORDS.find(w=>rw.startsWith(w)&&ci<w.length)||'';d.onclick=()=>{if(d.classList.contains('fnd'))return;d.classList.toggle('sel');let sel=Array.from(document.querySelectorAll('.cc.sel'));let txt=sel.map(x=>x.innerText).join('');if(CWORDS.includes(txt)){sel.forEach(x=>{x.classList.remove('sel');x.classList.add('fnd')});cDone.push(txt);if(cDone.length===CWORDS.length)setTimeout(()=>alert('🎉 Achou todas!'),200)}};cg.appendChild(d)}))}
+initCac();
 
-const IC="🚀,🔥,💎,🍀,⚡,🎯".split(",");let op=Array.of(),lk=0,tr=0,mtc=0;
-function im(){mg.innerHTML='';op=Array.of();lk=0;tr=0;mtc=0;mt.innerText=0;IC.concat(IC).sort(()=>Math.random()-.5).forEach(ic=>{let d=document.createElement('div');d.className='mc';d.innerText=ic;d.onclick=()=>fl(d);mg.appendChild(d)})}
-function fl(e){if(lk||e.classList.contains('op')||e.classList.contains('dn'))return;e.classList.add('op');op.push(e);if(op.length===2){lk=1;mt.innerText=++tr;let a=op.at(0),b=op.at(1);if(a.innerText===b.innerText){a.classList.remove('op');a.classList.add('dn');b.classList.remove('op');b.classList.add('dn');op=Array.of();lk=0;if(++mtc===6)setTimeout(()=>alert('Parabéns! '+tr+' tentativas'),200)}else setTimeout(()=>{a.classList.remove('op');b.classList.remove('op');op=Array.of();lk=0},700)}}
-im();
-
-const SB="1004041001404001".split(""),SA="1234341221434321".split("");let sSel=-1;
-SB.forEach((v,i)=>{let d=document.createElement('div'),fix=Number(v)>0;d.className='sc'+(fix?' fix':'');d.innerText=fix?v:'';d.id='s'+i;if(!fix)d.onclick=()=>{document.querySelectorAll('.sc').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');sSel=i};sg.appendChild(d)});
-function putS(n){if(sSel>=0)document.getElementById('s'+sSel).innerText=n}
-function chkS(){alert(SA.every((v,i)=>document.getElementById('s'+i).innerText===v)?'🎉 Sudoku perfeito!':'Ainda tem número errado ou vazio!')}
+let vb=Array.from({length:9},()=>''),vOver=0;
+function initVel(){vb=Array.from({length:9},()=>'');vOver=0;document.getElementById('v-msg').innerText='Sua vez (X)';drawV()}
+function drawV(){const vg=document.getElementById('v-grid');vg.innerHTML='';vb.forEach((v,i)=>{let d=document.createElement('div');d.className='vc';d.innerText=v;d.style.color=v==='X'?'#58a6ff':'#7ee787';d.onclick=()=>playV(i);vg.appendChild(d)})}
+function winV(p){return "012,345,678,036,147,258,048,246".split(',').some(l=>l.split('').every(i=>vb.at(Number(i))===p))}
+function playV(i){if(vOver||vb.at(i))return;vb.splice(i,1,'X');drawV();if(winV('X')){document.getElementById('v-msg').innerText='🎉 Você venceu!';vOver=1;return}if(!vb.includes('')){document.getElementById('v-msg').innerText='Empate!';vOver=1;return}let emp=vb.map((v,idx)=>v===''?idx:-1).filter(x=>x>=0);let bot=emp.at(Math.floor(Math.random()*emp.length));vb.splice(bot,1,'O');drawV();if(winV('O')){document.getElementById('v-msg').innerText='🤖 O robô venceu!';vOver=1}}
+initVel();
 </script>
 </body>
 </html>
+
