@@ -3,140 +3,101 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gerador de Senhas</title>
+  <title>GameClick</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%231f6feb'/><text y='.9em' font-size='70' x='12'>🎮</text></svg>">
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #0d1117;
-      color: #c9d1d9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-      margin: 0;
-      box-sizing: border-box;
-    }
-    .caixa {
-      background-color: #161b22;
-      border: 1px solid #30363d;
-      border-radius: 16px;
-      padding: 24px;
-      max-width: 380px;
-      width: 100%;
-    }
-    h1 { color: #58a6ff; font-size: 22px; margin-top: 0; text-align: center; }
-    .resultado-box {
-      display: flex;
-      background-color: #0d1117;
-      border: 1px solid #30363d;
-      border-radius: 8px;
-      padding: 12px;
-      margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    #senha {
-      font-family: monospace;
-      font-size: 18px;
-      color: #7ee787;
-      word-break: break-all;
-      margin-right: 10px;
-    }
-    .btn-copiar {
-      background-color: #21262d;
-      color: #c9d1d9;
-      border: 1px solid #30363d;
-      border-radius: 6px;
-      padding: 8px 12px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .opcao {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      font-size: 15px;
-    }
-    input[type="range"] { width: 140px; }
-    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #58a6ff; }
-    .btn-gerar {
-      width: 100%;
-      background-color: #238636;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 10px;
-    }
+    *{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{background:#0d1117;color:#e6edf3;margin:0;padding:16px;display:flex;justify-content:center}
+    .app{max-width:420px;width:100%}
+    header{text-align:center;margin-bottom:16px}
+    .logo{display:inline-flex;align-items:center;gap:10px;font-size:26px;font-weight:800;color:#fff}
+    .logo svg{width:34px;height:34px;fill:#58a6ff}
+    .logo span{color:#58a6ff}
+    .timer{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:7px 14px;margin-top:8px;font-size:13px;color:#8b949e;display:inline-block}
+    .timer b{color:#7ee787;font-family:monospace;font-size:15px}
+    .tabs,.sub{display:flex;gap:8px;margin-bottom:14px}
+    .tab,.sbtn{flex:1;padding:11px;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:10px;font-weight:700;cursor:pointer;text-align:center}
+    .tab.on{background:#1f6feb;color:#fff;border-color:#1f6feb}
+    .sbtn.on{border-color:#7ee787;color:#7ee787}
+    .card{background:#161b22;border:1px solid #30363d;border-radius:14px;padding:16px;text-align:center}
+    .hide{display:none!important}
+    .grid{display:grid;gap:5px;justify-content:center;margin:14px 0}
+    .row{display:flex;gap:5px}
+    .cell{width:42px;height:42px;border:2px solid #30363d;border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+    .ok{background:#238636;border-color:#238636;color:#fff}
+    .near{background:#d29922;border-color:#d29922;color:#fff}
+    .no{background:#21262d;border-color:#21262d;color:#8b949e}
+    .kb{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+    .krow{display:flex;justify-content:center;gap:4px}
+    .k{background:#21262d;color:#fff;border:none;border-radius:6px;padding:11px 7px;min-width:27px;font-weight:700;cursor:pointer;font-size:12px}
+    .k.w{padding:11px 10px;background:#30363d}
+    .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:240px;margin:16px auto}
+    .tile{height:70px;background:#21262d;border-radius:10px;cursor:pointer}
+    .tile.lit{background:#58a6ff;box-shadow:0 0 14px #58a6ff}
+    .pad{height:160px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;cursor:pointer;margin:14px 0;user-select:none}
+    .btn{background:#238636;color:#fff;border:none;padding:11px 18px;border-radius:8px;font-weight:700;cursor:pointer;margin-top:8px}
   </style>
 </head>
 <body>
-  <div class="caixa">
-    <h1>🔐 Gerador de Senhas</h1>
+<div class="app">
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M17.5 6H6.5C3.46 6 1 8.46 1 11.5v3C1 17.54 3.46 20 6.5 20c1.9 0 3.58-.96 4.57-2.42h1.86C13.92 19.04 15.6 20 17.5 20c3.04 0 5.5-2.46 5.5-5.5v-3C23 8.46 20.54 6 17.5 6zM9 13H7v2H5v-2H3v-2h2V9h2v2h2v2zm6.5 1.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm3-3c-.83 0-1.5-.67-1.5-1.5S17.67 8.5 18.5 8.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+      Game<span>Click</span>
+    </div><br>
+    <div class="timer">Próximo desafio em: <b id="cd">00:00:00</b></div>
+  </header>
 
-    <div class="resultado-box">
-      <span id="senha">Clique em Gerar</span>
-      <button class="btn-copiar" onclick="copiar()">Copiar</button>
-    </div>
-
-    <div class="opcao">
-      <label>Tamanho: <strong id="valor-tam">12</strong></label>
-      <input type="range" id="tamanho" min="6" max="24" value="12" oninput="document.getElementById('valor-tam').innerText = this.value">
-    </div>
-
-    <div class="opcao">
-      <label>Letras Maiúsculas (A-Z)</label>
-      <input type="checkbox" id="maiusculas" checked>
-    </div>
-
-    <div class="opcao">
-      <label>Números (0-9)</label>
-      <input type="checkbox" id="numeros" checked>
-    </div>
-
-    <div class="opcao">
-      <label>Símbolos (!@#$%)</label>
-      <input type="checkbox" id="simbolos" checked>
-    </div>
-
-    <button class="btn-gerar" onclick="gerarSenha()">Gerar Nova Senha</button>
+  <div class="tabs">
+    <div class="tab on" onclick="go('d',this)">📅 Desafio Diário</div>
+    <div class="tab" onclick="go('l',this)">🕹️ Jogos Livres</div>
   </div>
 
-  <script>
-    function gerarSenha() {
-      const tam = document.getElementById('tamanho').value;
-      const usarMai = document.getElementById('maiusculas').checked;
-      const usarNum = document.getElementById('numeros').checked;
-      const usarSim = document.getElementById('simbolos').checked;
+  <div id="sec-d" class="card">
+    <div style="font-size:13px;color:#8b949e">Palavra do Dia (5 letras)</div>
+    <div id="wg" class="grid"></div>
+    <div id="wm" style="font-weight:700;min-height:20px;color:#7ee787"></div>
+    <button id="ws" class="btn hide" onclick="share()">📋 Compartilhar Placar</button>
+    <div id="wk" class="kb"></div>
+  </div>
 
-      let chars = 'abcdefghijklmnopqrstuvwxyz';
-      if (usarMai) chars += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-      if (usarNum) chars += '0123456789';
-      if (usarSim) chars += '!@#$%&*+-=?';
+  <div id="sec-l" class="hide">
+    <div class="sub">
+      <button class="sbtn on" onclick="sub('m',this)">🧠 Memória</button>
+      <button class="sbtn" onclick="sub('r',this)">⚡ Reflexo</button>
+    </div>
+    <div id="g-m" class="card">
+      <div>Nível: <b id="ml">1</b></div>
+      <div class="mgrid" id="mg"></div>
+      <button class="btn" onclick="startM()">Iniciar</button>
+    </div>
+    <div id="g-r" class="card hide">
+      <div style="font-size:13px;color:#8b949e">Toque quando ficar VERDE!</div>
+      <div id="rp" class="pad" style="background:#21262d" onclick="hitR()">Toque para começar</div>
+      <div id="rb" style="font-size:14px;color:#7ee787"></div>
+    </div>
+  </div>
+</div>
 
-      let senha = '';
-      const array = new Uint32Array(tam);
-      window.crypto.getRandomValues(array);
-      for (let i = 0; i < tam; i++) {
-        senha += chars[array[i] % chars.length];
-      }
-      document.getElementById('senha').innerText = senha;
-    }
+<script>
+  setInterval(()=>{const n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),d=t-n;document.getElementById('cd').innerText=[Math.floor(d/36e5),Math.floor(d%36e5/6e4),Math.floor(d%6e4/1e3)].map(v=>String(v).padStart(2,'0')).join(':')},1e3);
+  const day=Math.floor(Date.now()/864e5);
+  function go(t,e){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById('sec-d').classList.toggle('hide',t!=='d');document.getElementById('sec-l').classList.toggle('hide',t!=='l')}
+  function sub(s,e){document.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById('g-m').classList.toggle('hide',s!=='m');document.getElementById('g-r').classList.toggle('hide',s!=='r')}
 
-    function copiar() {
-      const texto = document.getElementById('senha').innerText;
-      if (texto && texto !== 'Clique em Gerar') {
-        navigator.clipboard.writeText(texto);
-        alert('Senha copiada!');
-      }
-    }
+  const words=["TERMO","MUNDO","PLANO","FESTA","NOITE","CHAVE","PORTA","LIVRO","TEMPO","SONHO","PEDRA","VENTO","TERRA","CAMPO","PONTE","NUVEM","TIGRE","CARRO","NAVIO","PRAIA","VERDE","PRETO","IDEIA","MENTE","PODER","JOGOS","FORCA","LUZES","PORTA","NIVEL"];
+  const sec=words[day%words.length];let r=0,c=0,g=Array(6).fill().map(()=>Array(5).fill('')),done=0,em=[];
+  for(let i=0;i<6;i++){let rw=document.createElement('div');rw.className='row';for(let j=0;j<5;j++){let cl=document.createElement('div');cl.className='cell';cl.id=`c${i}${j}`;rw.appendChild(cl)}document.getElementById('wg').appendChild(rw)}
+  ["QWERTYUIOP","ASDFGHJKL","ZXCVBNM"].forEach((kr,i)=>{let d=document.createElement('div');d.className='krow';if(i===2)d.innerHTML+=`<button class="k w" onclick="ki('OK')">OK</button>`;kr.split('').forEach(k=>d.innerHTML+=`<button class="k" onclick="ki('${k}')">${k}</button>`);if(i===2)d.innerHTML+=`<button class="k w" onclick="ki('DEL')">⌫</button>`;document.getElementById('wk').appendChild(d)});
+  function ki(k){if(done)return;if(k==='DEL'&&c>0){c--;g[r][c]='';document.getElementById(`c${r}${c}`).innerText=''}else if(k==='OK'&&c===5){let w=g[r].join(''),l='';for(let i=0;i<5;i++){let el=document.getElementById(`c${r}${i}`);if(w[i]===sec[i]){el.classList.add('ok');l+='🟩'}else if(sec.includes(w[i])){el.classList.add('near');l+='🟨'}else{el.classList.add('no');l+='⬛'}}em.push(l);if(w===sec){document.getElementById('wm').innerText='🎉 Acertou!';document.getElementById('ws').classList.remove('hide');done=1}else if(r===5){document.getElementById('wm').innerText='Era: '+sec;document.getElementById('ws').classList.remove('hide');done=1}r++;c=0}else if(k.length===1&&c<5){g[r][c]=k;document.getElementById(`c${r}${c}`).innerText=k;c++}}
+  function share(){navigator.clipboard.writeText(`🎮 GameClick #${day%1000}\n\n${em.join('\n')}\n\n${location.href}`);alert('Copiado!')}
 
-    gerarSenha();
-  </script>
+  let ms=[],us=[],mp=0;for(let i=0;i<9;i++){let t=document.createElement('div');t.className='tile';t.id='t'+i;t.onclick=()=>cm(i);document.getElementById('mg').appendChild(t)}
+  function startM(){ms=[];nxM()}function nxM(){us=[];mp=0;document.getElementById('ml').innerText=ms.length+1;ms.push(Math.floor(Math.random()*9));ms.forEach((x,i)=>setTimeout(()=>{let e=document.getElementById('t'+x);e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),300);if(i===ms.length-1)mp=1},(i+1)*550))}
+  function cm(i){if(!mp)return;let e=document.getElementById('t'+i);e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),150);us.push(i);if(us[us.length-1]!==ms[us.length-1]){alert('Fim! Nível '+ms.length);mp=0;return}if(us.length===ms.length)setTimeout(nxM,500)}
+
+  let rs='i',st=0,tm=null,best=9999;
+  function hitR(){let p=document.getElementById('rp');if(rs==='i'||rs==='d'){rs='w';p.style.background='#da3633';p.innerText='Espere ficar verde...';tm=setTimeout(()=>{rs='g';p.style.background='#238636';p.innerText='TOQUE AGORA!';st=Date.now()},1500+Math.random()*2500)}else if(rs==='w'){clearTimeout(tm);rs='d';p.style.background='#21262d';p.innerText='Muito cedo! Toque de novo'}else if(rs==='g'){let v=Date.now()-st;rs='d';if(v<best)best=v;p.style.background='#1f6feb';p.innerText=v+' ms! Toque para repetir';document.getElementById('rb').innerText='Recorde: '+best+' ms'}}
+</script>
 </body>
 </html>
